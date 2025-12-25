@@ -1,0 +1,23 @@
+{
+  "name": "ระบบบิลอ้อย",
+  "short_name": "บิลอ้อย",
+  "description": "Sugar Cane Bill System",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#5AC8FA",
+  "theme_color": "#5AC8FA",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

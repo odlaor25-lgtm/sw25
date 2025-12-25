@@ -1,0 +1,1373 @@
+<!doctype html>
+<html lang="th" class="h-full">
+ <head>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#5AC8FA">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon-192.png">
+  <title>ระบบบิลอ้อย</title>
+  <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'SF Pro Display', sans-serif;
+            background: linear-gradient(135deg, #E0F7FF 0%, #B8E8FF 50%, #A8DAFF 100%);
+            height: 100%;
+            overflow-x: hidden;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            height: 100%;
+        }
+        
+        /* iOS-style Variables */
+        :root {
+            --ios-blue: #5AC8FA;
+            --ios-green: #34C759;
+            --ios-red: #FF3B30;
+            --ios-orange: #FF9500;
+            --ios-gray: #8E8E93;
+            --ios-bg: linear-gradient(135deg, #E0F7FF 0%, #B8E8FF 50%, #A8DAFF 100%);
+            --ios-card: rgba(255, 255, 255, 0.7);
+            --ios-border: rgba(198, 198, 200, 0.3);
+            --safe-area-top: env(safe-area-inset-top, 0px);
+            --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+        }
+        
+        /* Container */
+        .app-container {
+            max-width: 428px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(224, 247, 255, 0.9) 0%, rgba(184, 232, 255, 0.9) 50%, rgba(168, 218, 255, 0.9) 100%);
+            min-height: 100%;
+            position: relative;
+            box-shadow: 0 0 30px rgba(90, 200, 250, 0.2);
+        }
+        
+        /* iOS Status Bar */
+        .status-bar {
+            height: calc(44px + var(--safe-area-top));
+            padding-top: var(--safe-area-top);
+            background: linear-gradient(135deg, #5AC8FA 0%, #4DB8EA 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 17px;
+            letter-spacing: -0.4px;
+        }
+        
+        /* iOS Navigation Bar */
+        .nav-bar {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 0.5px solid rgba(0,0,0,0.1);
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: #000;
+            letter-spacing: -0.4px;
+        }
+        
+        .nav-btn {
+            background: none;
+            border: none;
+            color: var(--ios-blue);
+            font-size: 17px;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+        
+        .nav-btn:active {
+            background: rgba(0,122,255,0.1);
+        }
+        
+        /* Content */
+        .content {
+            padding: 16px;
+            padding-bottom: calc(16px + var(--safe-area-bottom));
+        }
+        
+        /* iOS Card */
+        .ios-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 32px rgba(90, 200, 250, 0.15);
+        }
+        
+        .ios-card-header {
+            padding: 16px;
+            border-bottom: 0.5px solid #E5E5EA;
+            font-weight: 600;
+            font-size: 15px;
+            color: #000;
+        }
+        
+        .ios-card-body {
+            padding: 16px;
+        }
+        
+        /* iOS List */
+        .ios-list {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+        
+        .ios-list-item {
+            padding: 12px 16px;
+            border-bottom: 0.5px solid #E5E5EA;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .ios-list-item:last-child {
+            border-bottom: none;
+        }
+        
+        .ios-list-item:active {
+            background: #F2F2F7;
+        }
+        
+        .ios-list-label {
+            color: #000;
+            font-size: 17px;
+            letter-spacing: -0.4px;
+        }
+        
+        .ios-list-value {
+            color: var(--ios-gray);
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .ios-chevron {
+            color: #C7C7CC;
+            font-size: 14px;
+        }
+        
+        /* iOS Form */
+        .ios-form-group {
+            margin-bottom: 20px;
+        }
+        
+        .ios-label {
+            display: block;
+            font-size: 13px;
+            color: var(--ios-gray);
+            margin-bottom: 6px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: -0.1px;
+        }
+        
+        .ios-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+            font-size: 17px;
+            letter-spacing: -0.4px;
+            transition: all 0.2s;
+        }
+        
+        .ios-input:focus {
+            outline: none;
+            border-color: var(--ios-blue);
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 0 0 3px rgba(90, 200, 250, 0.2);
+        }
+        
+        .ios-textarea {
+            min-height: 100px;
+            resize: vertical;
+            font-family: inherit;
+        }
+        
+        /* iOS Button */
+        .ios-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #5AC8FA 0%, #4DB8EA 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: -0.4px;
+            box-shadow: 0 4px 15px rgba(90, 200, 250, 0.3);
+        }
+        
+        .ios-btn:active {
+            transform: scale(0.98);
+            opacity: 0.8;
+        }
+        
+        .ios-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .ios-btn-green {
+            background: linear-gradient(135deg, #34C759 0%, #30D158 100%);
+            box-shadow: 0 4px 15px rgba(52, 199, 89, 0.3);
+        }
+        
+        .ios-btn-red {
+            background: linear-gradient(135deg, #FF3B30 0%, #FF2D20 100%);
+            box-shadow: 0 4px 15px rgba(255, 59, 48, 0.3);
+        }
+        
+        .ios-btn-secondary {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: var(--ios-blue);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 15px rgba(90, 200, 250, 0.15);
+        }
+        
+        .ios-btn-sm {
+            padding: 8px 16px;
+            font-size: 15px;
+            width: auto;
+        }
+        
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #5AC8FA 0%, #4DB8EA 100%);
+            border-radius: 16px;
+            padding: 20px;
+            color: white;
+            box-shadow: 0 8px 24px rgba(90, 200, 250, 0.35);
+        }
+        
+        .stat-card.blue {
+            background: linear-gradient(135deg, #3AA8DA 0%, #2A98CA 100%);
+            box-shadow: 0 8px 24px rgba(58, 168, 218, 0.35);
+        }
+        
+        .stat-card.orange {
+            background: linear-gradient(135deg, #FF9500 0%, #FF8000 100%);
+            box-shadow: 0 8px 24px rgba(255, 149, 0, 0.35);
+        }
+        
+        .stat-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+        
+        .stat-label {
+            font-size: 13px;
+            opacity: 0.8;
+            margin-bottom: 4px;
+        }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        
+        /* Bill Card */
+        .bill-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 8px 32px rgba(90, 200, 250, 0.15);
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        
+        .bill-card:active {
+            transform: scale(0.98);
+        }
+        
+        .bill-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+        
+        .bill-number {
+            font-size: 20px;
+            font-weight: 700;
+            color: #000;
+            letter-spacing: -0.5px;
+        }
+        
+        .bill-weight {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--ios-blue);
+        }
+        
+        .bill-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        
+        .bill-info-item {
+            font-size: 14px;
+        }
+        
+        .bill-info-label {
+            color: var(--ios-gray);
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+        
+        .bill-info-value {
+            color: #000;
+            font-weight: 500;
+        }
+        
+        .bill-date {
+            color: var(--ios-gray);
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        /* Login Screen */
+        .login-screen {
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 32px;
+            background: linear-gradient(135deg, #5AC8FA 0%, #4DB8EA 50%, #3AA8DA 100%);
+        }
+        
+        .login-logo {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        
+        .login-icon {
+            font-size: 80px;
+            margin-bottom: 16px;
+        }
+        
+        .login-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 8px;
+            letter-spacing: -0.8px;
+        }
+        
+        .login-subtitle {
+            font-size: 17px;
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .login-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 20px 60px rgba(90, 200, 250, 0.3);
+        }
+        
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 999;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal-overlay.show {
+            display: block;
+        }
+        
+        .modal {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 20px 20px 0 0;
+            max-height: 90%;
+            overflow-y: auto;
+            z-index: 1000;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            padding-bottom: var(--safe-area-bottom);
+        }
+        
+        .modal.show {
+            transform: translateY(0);
+        }
+        
+        .modal-header {
+            padding: 20px;
+            border-bottom: 0.5px solid rgba(229, 229, 234, 0.5);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 10;
+        }
+        
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #000;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--ios-blue);
+            font-size: 17px;
+            cursor: pointer;
+            padding: 8px;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        /* File Upload */
+        .file-upload-area {
+            border: 2px dashed #E5E5EA;
+            border-radius: 12px;
+            padding: 32px;
+            text-align: center;
+            background: #F9F9F9;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .file-upload-area:active {
+            background: #F2F2F7;
+        }
+        
+        .file-upload-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+        
+        .file-preview {
+            margin-top: 16px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .file-preview img {
+            width: 100%;
+            display: block;
+        }
+        
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: calc(60px + var(--safe-area-top));
+            left: 16px;
+            right: 16px;
+            max-width: 396px;
+            margin: 0 auto;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            color: white;
+            padding: 16px 20px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transform: translateY(-150%);
+            transition: transform 0.3s ease;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+        }
+        
+        .toast-icon {
+            font-size: 24px;
+        }
+        
+        .toast-message {
+            font-size: 15px;
+            font-weight: 500;
+        }
+        
+        /* Loading */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        .empty-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+        
+        .empty-text {
+            color: var(--ios-gray);
+            font-size: 17px;
+        }
+        
+        /* Search Bar */
+        .search-bar {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+            padding: 10px 16px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(90, 200, 250, 0.1);
+        }
+        
+        .search-icon {
+            color: var(--ios-gray);
+            font-size: 18px;
+        }
+        
+        .search-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 17px;
+            background: transparent;
+        }
+        
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        
+        /* Hidden */
+        .hidden {
+            display: none !important;
+        }
+        
+        /* Section Header */
+        .section-header {
+            font-size: 22px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+        
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background: var(--ios-green);
+            color: white;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .badge-blue {
+            background: var(--ios-blue);
+        }
+        
+        .badge-orange {
+            background: var(--ios-orange);
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+  <script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('service-worker.js');
+}
+</script>
+ </head>
+ <body>
+  <div class="app-container"><!-- Toast -->
+   <div id="toast" class="toast"><span id="toastIcon" class="toast-icon">✓</span> <span id="toastMessage" class="toast-message">สำเร็จ</span>
+   </div><!-- Login Screen -->
+   <div id="loginScreen" class="login-screen">
+    <div class="login-logo">
+     <div class="login-icon">
+      
+     </div>
+     <h1 class="login-title">ระบบบิลอ้อย</h1>
+     <p class="login-subtitle">Sugar Cane Bill System</p>
+    </div>
+    <div class="login-card">
+     <form id="loginForm">
+      <div class="ios-form-group"><label class="ios-label">ชื่อผู้ใช้</label> <input type="text" id="loginUsername" class="ios-input" placeholder="Username" required>
+      </div>
+      <div class="ios-form-group"><label class="ios-label">รหัสผ่าน</label> <input type="password" id="loginPassword" class="ios-input" placeholder="Password" required>
+      </div><button type="submit" class="ios-btn"> <span id="loginBtnText">เข้าสู่ระบบ</span> </button>
+     </form>
+     <div style="margin-top: 24px; padding-top: 24px; border-top: 0.5px solid #E5E5EA;">
+      <p style="font-size: 13px; color: var(--ios-gray); text-align: center; line-height: 1.6;"><strong>ทดสอบระบบ:</strong><br>
+        ลูกค้า: somchai / pass123<br>
+        พนักงาน: employee1 / emp123<br>
+        แอดมิน: admin / admin123</p>
+     </div>
+    </div>
+   </div><!-- Main App -->
+   <div id="mainApp" class="hidden"><!-- Status Bar -->
+    <div class="status-bar"><span>9:41</span>
+    </div><!-- Navigation Bar -->
+    <div class="nav-bar">
+     <div class="nav-title" id="navTitle">
+      หน้าแรก
+     </div><button class="nav-btn" id="logoutBtn">ออกจากระบบ</button>
+    </div><!-- Content -->
+    <div class="content" id="mainContent"><!-- Content will be inserted here -->
+    </div>
+   </div><!-- Modal Overlay -->
+   <div id="modalOverlay" class="modal-overlay"></div><!-- Add/Edit Bill Modal -->
+   <div id="billModal" class="modal">
+    <div class="modal-header">
+     <h3 class="modal-title" id="modalTitle">เพิ่มบิลอ้อย</h3><button class="modal-close" id="closeModalBtn">ปิด</button>
+    </div>
+    <div class="modal-body">
+     <form id="billForm"><input type="hidden" id="editBillId">
+      <div class="ios-form-group"><label class="ios-label">วันที่</label> <input type="date" id="billDate" class="ios-input" required>
+      </div>
+      <div class="ios-form-group"><label class="ios-label">เลขที่บิล</label> <input type="text" id="billNumber" class="ios-input" placeholder="เช่น B2024-001" required>
+      </div>
+      <div class="ios-form-group"><label class="ios-label">เจ้าของอ้อย</label> <input type="text" id="ownerName" class="ios-input" placeholder="ชื่อเจ้าของอ้อย" required>
+      </div>
+      <div class="ios-form-group"><label class="ios-label">ทะเบียนชาวไร่</label> <input type="text" id="farmerId" class="ios-input" placeholder="เช่น F-12345" required>
+      </div>
+      <div class="ios-form-group"><label class="ios-label">น้ำหนัก (ตัน)</label> <input type="number" id="weightTons" class="ios-input" placeholder="0.00" step="0.01" min="0" required>
+      </div>
+      <div class="ios-form-group" id="customerSelectGroup"><label class="ios-label">โควต้า</label> <input type="text" id="customerUsername" class="ios-input" placeholder="ชื่อผู้ใช้ลูกค้า" required>
+      </div>
+      <div class="ios-form-group"><label class="ios-label">ไฟล์สแกนบิล (รูปภาพหรือ PDF)</label>
+       <div class="file-upload-area" id="fileUploadArea"><input type="file" id="scanFile" accept="image/*,.pdf" style="display: none;">
+        <div class="file-upload-icon">
+         
+        </div>
+        <div style="font-size: 15px; color: var(--ios-gray);">
+         แตะเพื่อเลือกไฟล์
+        </div>
+        <div style="font-size: 13px; color: var(--ios-gray); margin-top: 4px;">
+         สูงสุด 5MB
+        </div>
+       </div>
+       <div id="filePreview" class="file-preview hidden"></div>
+      </div><button type="submit" class="ios-btn"> <span id="saveBillBtnText">บันทึก</span> </button>
+     </form>
+    </div>
+   </div><!-- View Bill Detail Modal -->
+   <div id="viewBillModal" class="modal">
+    <div class="modal-header">
+     <h3 class="modal-title">รายละเอียดบิล</h3><button class="modal-close" id="closeViewModalBtn">ปิด</button>
+    </div>
+    <div class="modal-body" id="viewBillContent"><!-- Content will be inserted here -->
+    </div>
+   </div>
+  </div>
+  <script>
+        // ⚠️ IMPORTANT: Replace this URL with your deployed Google Apps Script Web App URL
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyqxudPX1mNAPAmWQAWOSLUTeXXkS8LNW75EfoutD6gf0zBXEHmHnoJu4WvvCM_BAWr/exec';
+        
+        // User accounts (matching the Excel file structure)
+      async function handleLogin(e) {
+     e.preventDefault();
+     const u = loginUsername.value;
+     const p = loginPassword.value;
+
+    const r = await fetch(`${SCRIPT_URL}?action=login&username=${u}&password=${p}`);
+   const j = await r.json();
+
+  if (j.status === 'success') {
+    currentUser = j.user;
+    loginScreen.classList.add('hidden');
+    mainApp.classList.remove('hidden');
+    renderDashboard();
+   } else {
+     showToast('เข้าสู่ระบบไม่ถูกต้อง', '');
+  }
+}  
+        let currentUser = null;
+        let allBills = [];
+        let selectedFile = null;
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            setupEventListeners();
+            loadBills();
+        });
+        
+        function setupEventListeners() {
+            // Login
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            
+            // Logout
+            document.getElementById('logoutBtn').addEventListener('click', handleLogout);
+            
+            // Bill form
+            document.getElementById('billForm').addEventListener('submit', handleSaveBill);
+            
+            // File upload
+            document.getElementById('fileUploadArea').addEventListener('click', () => {
+                document.getElementById('scanFile').click();
+            });
+            document.getElementById('scanFile').addEventListener('change', handleFileSelect);
+            
+            // Modals
+            document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+            document.getElementById('closeViewModalBtn').addEventListener('click', closeViewModal);
+            document.getElementById('modalOverlay').addEventListener('click', () => {
+                closeModal();
+                closeViewModal();
+            });
+        }
+        
+        // Authentication
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const btnText = document.getElementById('loginBtnText');
+            
+            const user = USERS[username];
+            
+            if (user && user.password === password) {
+                currentUser = {
+                    username: username,
+                    name: user.name,
+                    role: user.role
+                };
+                
+                btnText.innerHTML = '<span class="loading"></span>';
+                
+                setTimeout(() => {
+                    document.getElementById('loginScreen').classList.add('hidden');
+                    document.getElementById('mainApp').classList.remove('hidden');
+                    showToast(`ยินดีต้อนรับ ${user.name}`, '');
+                    renderDashboard();
+                    btnText.textContent = 'เข้าสู่ระบบ';
+                }, 500);
+            } else {
+                showToast('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง', '');
+            }
+        }
+        
+        function handleLogout() {
+            currentUser = null;
+            document.getElementById('mainApp').classList.add('hidden');
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('loginForm').reset();
+            showToast('ออกจากระบบเรียบร้อย', '');
+        }
+        
+        // Load bills from Google Sheets
+        async function loadBills() {
+            try {
+                const response = await fetch(`${SCRIPT_URL}?action=read`);
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    allBills = result.data || [];
+                    if (currentUser) {
+                        renderDashboard();
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading bills:', error);
+                showToast('ไม่สามารถโหลดข้อมูลได้', '');
+            }
+        }
+        
+        // Render dashboard based on user role
+        function renderDashboard() {
+            const content = document.getElementById('mainContent');
+            
+            if (currentUser.role === 'customer') {
+                renderCustomerDashboard();
+            } else if (currentUser.role === 'employee') {
+                renderEmployeeDashboard();
+            } else if (currentUser.role === 'admin') {
+                renderAdminDashboard();
+            }
+        }
+        
+        // Customer Dashboard
+        function renderCustomerDashboard() {
+            const content = document.getElementById('mainContent');
+            const userBills = allBills.filter(bill => bill.customerUsername === currentUser.username);
+            
+            const totalWeight = userBills.reduce((sum, bill) => sum + parseFloat(bill.weightTons || 0), 0);
+            
+            content.innerHTML = `
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"></div>
+                        <div class="stat-label">จำนวนบิล</div>
+                        <div class="stat-value">${userBills.length}</div>
+                    </div>
+                    <div class="stat-card blue">
+                        <div class="stat-icon"></div>
+                        <div class="stat-label">น้ำหนักรวม</div>
+                        <div class="stat-value">${totalWeight.toFixed(2)}</div>
+                    </div>
+                </div>
+                
+                <div class="section-header">บิลของคุณ</div>
+                
+                <div class="search-bar">
+                    <span class="search-icon"></span>
+                    <input type="text" class="search-input" id="searchInput" placeholder="ค้นหาบิล...">
+                </div>
+                
+                <div id="billsList">
+                    ${renderBillsList(userBills)}
+                </div>
+            `;
+            
+            document.getElementById('searchInput').addEventListener('input', handleSearch);
+        }
+        
+        // Employee Dashboard
+        function renderEmployeeDashboard() {
+            const content = document.getElementById('mainContent');
+            
+            const totalBills = allBills.length;
+            const totalWeight = allBills.reduce((sum, bill) => sum + parseFloat(bill.weightTons || 0), 0);
+            
+            content.innerHTML = `
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"></div>
+                        <div class="stat-label">บิลทั้งหมด</div>
+                        <div class="stat-value">${totalBills}</div>
+                    </div>
+                    <div class="stat-card blue">
+                        <div class="stat-icon"></div>
+                        <div class="stat-label">น้ำหนักรวม</div>
+                        <div class="stat-value">${totalWeight.toFixed(2)}</div>
+                    </div>
+                </div>
+                
+                <button class="ios-btn" onclick="openAddBillModal()">
+                    ➕ รับบิลอ้อยใหม่
+                </button>
+                
+                <div class="section-header" style="margin-top: 24px;">บิลล่าสุด</div>
+                
+                <div class="search-bar">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" class="search-input" id="searchInput" placeholder="ค้นหาบิล...">
+                </div>
+                
+                <div id="billsList">
+                    ${renderBillsList(allBills)}
+                </div>
+            `;
+            
+            document.getElementById('searchInput').addEventListener('input', handleSearch);
+        }
+        
+        // Admin Dashboard
+        function renderAdminDashboard() {
+            const content = document.getElementById('mainContent');
+            
+            const totalBills = allBills.length;
+            const totalWeight = allBills.reduce((sum, bill) => sum + parseFloat(bill.weightTons || 0), 0);
+            const uniqueCustomers = new Set(allBills.map(bill => bill.customerUsername)).size;
+            
+            content.innerHTML = `
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"></div>
+                        <div class="stat-label">บิลทั้งหมด</div>
+                        <div class="stat-value">${totalBills}</div>
+                    </div>
+                    <div class="stat-card blue">
+                        <div class="stat-icon"></div>
+                        <div class="stat-label">น้ำหนักรวม</div>
+                        <div class="stat-value">${totalWeight.toFixed(2)}</div>
+                    </div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px;">
+                    <div class="stat-card orange">
+                        <div class="stat-icon"></div>
+                        <div class="stat-label">ลูกค้าทั้งหมด</div>
+                        <div class="stat-value">${uniqueCustomers}</div>
+                    </div>
+                </div>
+                
+                <button class="ios-btn" onclick="openAddBillModal()">
+                    ➕ เพิ่มบิลอ้อย
+                </button>
+                
+                <div class="section-header" style="margin-top: 24px;">บิลทั้งหมด</div>
+                
+                <div class="search-bar">
+                    <span class="search-icon"></span>
+                    <input type="text" class="search-input" id="searchInput" placeholder="ค้นหาบิล...">
+                </div>
+                
+                <div id="billsList">
+                    ${renderBillsList(allBills, true)}
+                </div>
+            `;
+            
+            document.getElementById('searchInput').addEventListener('input', handleSearch);
+        }
+        
+        // Render bills list
+        function renderBillsList(bills, showActions = false) {
+            if (bills.length === 0) {
+                return `
+                    <div class="empty-state">
+                        <div class="empty-icon"></div>
+                        <div class="empty-text">ยังไม่มีบิล</div>
+                    </div>
+                `;
+            }
+            
+            // Sort by date (newest first)
+            const sortedBills = [...bills].sort((a, b) => new Date(b.billDate) - new Date(a.billDate));
+            
+            return sortedBills.map(bill => {
+                const date = new Date(bill.billDate);
+                const formattedDate = date.toLocaleDateString('th-TH', {
+                    day: 'numeric',
+                    month: 'short',
+                    year: 'numeric'
+                });
+                
+                const actions = showActions && currentUser.role === 'admin' ? `
+                    <div class="action-buttons">
+                        <button class="ios-btn ios-btn-sm ios-btn-secondary" onclick="editBill('${bill.id}')">แก้ไข</button>
+                        <button class="ios-btn ios-btn-sm ios-btn-red" onclick="confirmDeleteBill('${bill.id}', '${bill.billNumber}')">ลบ</button>
+                    </div>
+                ` : '';
+                
+                return `
+                    <div class="bill-card" onclick="viewBillDetail('${bill.id}')">
+                        <div class="bill-header">
+                            <div>
+                                <div class="bill-number">${bill.billNumber}</div>
+                                <div class="bill-date"> ${formattedDate}</div>
+                            </div>
+                            <div class="bill-weight">${parseFloat(bill.weightTons).toFixed(2)}</div>
+                        </div>
+                        
+                        <div class="bill-info">
+                            <div class="bill-info-item">
+                                <div class="bill-info-label">คนขับ</div>
+                                <div class="bill-info-value">${bill.ownerName}</div>
+                            </div>
+                            <div class="bill-info-item">
+                                <div class="bill-info-label">ทะเบียนชาวไร่</div>
+                                <div class="bill-info-value">${bill.farmerId}</div>
+                            </div>
+                        </div>
+                        
+                        ${actions}
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        // Search
+        function handleSearch(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            
+            let bills = currentUser.role === 'customer' 
+                ? allBills.filter(bill => bill.customerUsername === currentUser.username)
+                : allBills;
+            
+            if (searchTerm) {
+                bills = bills.filter(bill => 
+                    bill.billNumber.toLowerCase().includes(searchTerm) ||
+                    bill.ownerName.toLowerCase().includes(searchTerm) ||
+                    bill.farmerId.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            document.getElementById('billsList').innerHTML = renderBillsList(
+                bills, 
+                currentUser.role === 'admin'
+            );
+        }
+        
+        // Modal functions
+        function openAddBillModal() {
+            document.getElementById('editBillId').value = '';
+            document.getElementById('modalTitle').textContent = currentUser.role === 'employee' ? 'รับบิลอ้อยใหม่' : 'เพิ่มบิลอ้อย';
+            document.getElementById('billForm').reset();
+            selectedFile = null;
+            document.getElementById('filePreview').classList.add('hidden');
+            document.getElementById('filePreview').innerHTML = '';
+            
+            // Set today's date
+            document.getElementById('billDate').valueAsDate = new Date();
+            
+            showModal();
+        }
+        
+        function editBill(billId) {
+            const bill = allBills.find(b => b.id === billId);
+            if (!bill) return;
+            
+            document.getElementById('editBillId').value = billId;
+            document.getElementById('modalTitle').textContent = 'แก้ไขบิล';
+            document.getElementById('billDate').value = bill.billDate;
+            document.getElementById('billNumber').value = bill.billNumber;
+            document.getElementById('ownerName').value = bill.ownerName;
+            document.getElementById('farmerId').value = bill.farmerId;
+            document.getElementById('weightTons').value = bill.weightTons;
+            document.getElementById('customerUsername').value = bill.customerUsername;
+            
+            // Show existing file preview if available
+            if (bill.scanFileData) {
+                selectedFile = {
+                    name: bill.scanFileName,
+                    type: bill.scanFileType,
+                    data: bill.scanFileData
+                };
+                showFilePreview();
+            }
+            
+            showModal();
+        }
+        
+        function viewBillDetail(billId) {
+            const bill = allBills.find(b => b.id === billId);
+            if (!bill) return;
+            
+            const date = new Date(bill.billDate);
+            const formattedDate = date.toLocaleDateString('th-TH', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+            
+            let filePreview = '';
+            if (bill.scanFileData) {
+                if (bill.scanFileType && bill.scanFileType.startsWith('image/')) {
+                    filePreview = `<img src="data:${bill.scanFileType};base64,${bill.scanFileData}" alt="Bill scan" style="width: 100%; border-radius: 12px;">`;
+                } else {
+                    filePreview = `
+                        <div style="text-align: center; padding: 40px; background: #F9F9F9; border-radius: 12px;">
+                            <div style="font-size: 48px; margin-bottom: 12px;"></div>
+                            <div style="font-size: 15px; color: var(--ios-gray);">${bill.scanFileName || 'ไฟล์ PDF'}</div>
+                            <a href="data:application/pdf;base64,${bill.scanFileData}" download="${bill.scanFileName}" 
+                               class="ios-btn ios-btn-blue" style="margin-top: 16px; display: inline-block; width: auto; padding: 10px 24px;">
+                                ดาวน์โหลด
+                            </a>
+                        </div>
+                    `;
+                }
+            }
+            
+            document.getElementById('viewBillContent').innerHTML = `
+                <div class="ios-card">
+                    <div style="background: linear-gradient(135deg, #5AC8FA 0%, #4DB8EA 100%); color: white; padding: 24px; border-radius: 12px; margin-bottom: 16px; box-shadow: 0 8px 24px rgba(90, 200, 250, 0.35);">
+                        <div style="font-size: 13px; opacity: 0.8; margin-bottom: 4px;">เลขที่บิล</div>
+                        <div style="font-size: 28px; font-weight: 700; margin-bottom: 12px;">${bill.billNumber}</div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <div style="font-size: 13px; opacity: 0.8; margin-bottom: 4px;">วันที่</div>
+                                <div style="font-size: 17px; font-weight: 600;">${formattedDate}</div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-size: 13px; opacity: 0.8; margin-bottom: 4px;">น้ำหนัก</div>
+                                <div style="font-size: 32px; font-weight: 700;">${parseFloat(bill.weightTons).toFixed(2)}</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="ios-list">
+                        <div class="ios-list-item">
+                            <span class="ios-list-label">เจ้าของอ้อย</span>
+                            <span class="ios-list-value">${bill.ownerName}</span>
+                        </div>
+                        <div class="ios-list-item">
+                            <span class="ios-list-label">ทะเบียนชาวไร่</span>
+                            <span class="ios-list-value">${bill.farmerId}</span>
+                        </div>
+                        ${currentUser.role !== 'customer' ? `
+                            <div class="ios-list-item">
+                                <span class="ios-list-label">ลูกค้า</span>
+                                <span class="ios-list-value">${bill.customerUsername}</span>
+                            </div>
+                        ` : ''}
+                    </div>
+                    
+                    ${filePreview ? `
+                        <div style="margin-top: 16px;">
+                            <div class="ios-label">ไฟล์สแกนบิล</div>
+                            ${filePreview}
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+            
+            showViewModal();
+        }
+        
+        function showModal() {
+            document.getElementById('modalOverlay').classList.add('show');
+            document.getElementById('billModal').classList.add('show');
+        }
+        
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('show');
+            document.getElementById('billModal').classList.remove('show');
+        }
+        
+        function showViewModal() {
+            document.getElementById('modalOverlay').classList.add('show');
+            document.getElementById('viewBillModal').classList.add('show');
+        }
+        
+        function closeViewModal() {
+            document.getElementById('modalOverlay').classList.remove('show');
+            document.getElementById('viewBillModal').classList.remove('show');
+        }
+        
+        // File handling
+        function handleFileSelect(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            // Validate file size (5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                showToast('ไฟล์มีขนาดใหญ่เกิน 5MB', '');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                selectedFile = {
+                    name: file.name,
+                    type: file.type,
+                    data: event.target.result.split(',')[1]
+                };
+                showFilePreview();
+            };
+            reader.readAsDataURL(file);
+        }
+        
+        function showFilePreview() {
+            const preview = document.getElementById('filePreview');
+            preview.classList.remove('hidden');
+            
+            if (selectedFile.type.startsWith('image/')) {
+                preview.innerHTML = `<img src="data:${selectedFile.type};base64,${selectedFile.data}" alt="Preview">`;
+            } else {
+                preview.innerHTML = `
+                    <div style="padding: 20px; background: #F9F9F9; border-radius: 12px; text-align: center;">
+                        <div style="font-size: 32px; margin-bottom: 8px;"></div>
+                        <div style="font-size: 14px; color: var(--ios-gray);">${selectedFile.name}</div>
+                    </div>
+                `;
+            }
+        }
+        
+        // Save bill
+        async function handleSaveBill(e) {
+            e.preventDefault();
+            
+            const btnText = document.getElementById('saveBillBtnText');
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.disabled = true;
+            btnText.innerHTML = '<span class="loading"></span>';
+            
+            const billData = {
+                action: document.getElementById('editBillId').value ? 'update' : 'create',
+                id: document.getElementById('editBillId').value || Date.now().toString(),
+                billDate: document.getElementById('billDate').value,
+                billNumber: document.getElementById('billNumber').value,
+                ownerName: document.getElementById('ownerName').value,
+                farmerId: document.getElementById('farmerId').value,
+                weightTons: document.getElementById('weightTons').value,
+                customerUsername: document.getElementById('customerUsername').value,
+                scanFileData: selectedFile ? selectedFile.data : '',
+                scanFileName: selectedFile ? selectedFile.name : '',
+                scanFileType: selectedFile ? selectedFile.type : '',
+                createdBy: currentUser.username,
+                createdAt: new Date().toISOString()
+            };
+            
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: new URLSearchParams(billData)
+                });
+                
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    showToast(billData.action === 'create' ? 'บันทึกบิลสำเร็จ' : 'แก้ไขบิลสำเร็จ', '');
+                    closeModal();
+                    await loadBills();
+                } else {
+                    showToast('เกิดข้อผิดพลาด', '');
+                }
+            } catch (error) {
+                console.error('Error saving bill:', error);
+                showToast('ไม่สามารถบันทึกได้', '');
+            } finally {
+                btn.disabled = false;
+                btnText.textContent = 'บันทึก';
+            }
+        }
+        
+        // Delete bill
+        async function confirmDeleteBill(billId, billNumber) {
+            // Create inline confirmation
+            const billCard = event.target.closest('.bill-card');
+            const actionsDiv = billCard.querySelector('.action-buttons');
+            
+            actionsDiv.innerHTML = `
+                <button class="ios-btn ios-btn-sm ios-btn-red" onclick="deleteBill('${billId}')">ยืนยันลบ</button>
+                <button class="ios-btn ios-btn-sm ios-btn-secondary" onclick="renderDashboard()">ยกเลิก</button>
+            `;
+        }
+        
+        async function deleteBill(billId) {
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: new URLSearchParams({
+                        action: 'delete',
+                        id: billId
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    showToast('ลบบิลสำเร็จ', '✓');
+                    await loadBills();
+                } else {
+                    showToast('เกิดข้อผิดพลาด', '');
+                }
+            } catch (error) {
+                console.error('Error deleting bill:', error);
+                showToast('ไม่สามารถลบได้', '');
+            }
+        }
+        
+        // Toast notification
+        function showToast(message, icon) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            document.getElementById('toastIcon').textContent = icon;
+            
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b2be7eb11a9880b',t:'MTc2NjUzNTM0NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
